@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/profile-home.css' | relative_url }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&amp;display=swap">
+</head>
+<body>
+  {{ content }}
+  <script>
+    const button = document.getElementById("profile-theme");
+    const themes = ["sky", "sage", "lavender", "peach", "teal", "rose", "amber"];
+    const themeKey = "jiayu-profile-theme";
+    let index = 0;
+    try {
+      index = Math.max(0, themes.indexOf(localStorage.getItem(themeKey)));
+    } catch { /* Storage is optional. */ }
+
+    function applyTheme() {
+      document.documentElement.dataset.theme = themes[index];
+      const label = "Switch color theme (current: " + themes[index] + ")";
+      button.title = label;
+      button.setAttribute("aria-label", label);
+    }
+
+    applyTheme();
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      index = (index + 1) % themes.length;
+      applyTheme();
+      try {
+        localStorage.setItem(themeKey, themes[index]);
+      } catch { /* The theme still applies for this visit. */ }
+    });
+  </script>
+</body>
+</html>
