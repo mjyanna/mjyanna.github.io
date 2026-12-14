@@ -125,12 +125,27 @@ h2 .icon { margin-right: 8px; font-size: .9em; }
 .honors li > small { padding-top: 2px; }
 .publications { padding: 0; }
 .publications h2 { padding: 15px 24px; border-bottom: 1px solid #e5e8eb; margin: 0; }
+.publications sup { color: #626b75; font-size: 11px; font-weight: 700; line-height: 0; }
+.papers sup { margin-left: 1px; }
 .papers li { padding: 15px 24px; }
 .papers li + li { border-top: 1px dashed #dce0e4; }
 .papers h3 { font-size: 17px; font-weight: 550; line-height: 1.35; }
 .papers h3 a { color: #212529; }
 .papers p { color: #525b63; font-size: 14px; margin: 4px 0 2px; }
 .citation { font-size: 13px; }
+.paper-type {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.paper-type.conference { color: #205b95; background: #e8f3ff; }
+.paper-type.journal { color: #70439b; background: #f3ebfc; }
 .citation a { margin-left: 6px; }
 @media (min-width: 768px) and (max-width: 991px) {
   .profile-home { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 20px; }
@@ -173,3 +188,170 @@ h2 .icon { margin-right: 8px; font-size: .9em; }
 .teaching-service li, .teaching-service h3 { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; }
 .teaching-service li { font-size: 14px; line-height: 1.6; }
 .teaching-service small { color: #616a73; font-size: 13px; font-weight: 400; }
+
+@font-face {
+  font-family: "Jiayu Ink";
+  src: url(../webfonts/jiayu-ink.woff2) format("woff2");
+  font-display: swap;
+}
+.hobbies {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 260px;
+  margin: auto;
+}
+.chess-entry, .signature {
+  display: block;
+  width: 100%;
+  margin: 12px auto 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--link);
+  cursor: pointer;
+}
+.chess-entry[hidden], .signature[hidden] { display: none; }
+.signature svg { display: block; width: 100%; height: 48px; }
+#jia-seal, #yu-ink, #yu-story::before, .chess-entry span, #ma-story span {
+  font-family: "Ma Shan Zheng", "Jiayu Ink", "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "SimSun", serif;
+  font-weight: 400;
+}
+#yu-ink { font-size: 66px; }
+#jia-seal {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-6deg);
+  padding: 2px;
+  font-size: 19px;
+  line-height: 1;
+  color: #fff8e7;
+  background: #ae3529;
+  border-radius: 4px 3px 5px 2px;
+  box-shadow: inset 0 0 0 1px #ae3529, inset 0 0 0 2px #ffedcd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #jia-seal:not([hidden]) { animation: seal-print .36s ease-out; }
+}
+@keyframes seal-print {
+  from { opacity: 0; transform: translateX(-50%) rotate(-12deg) scale(1.6); }
+}
+.signature:focus-visible { outline: 2px solid currentColor; }
+
+
+:is(#badminton, #chess) {
+  width: min(540px, 94vw);
+  padding: clamp(16px, 4vw, 28px);
+  border: 0;
+  border-radius: 20px;
+  color: #203d42;
+  background: #fffefa;
+  text-align: left;
+  box-shadow: 0 18px 70px #15293833;
+}
+:is(#badminton, #chess)::backdrop { background: #132a395e; backdrop-filter: blur(4px); }
+:is(#badminton, #chess) form { float: right; }
+:is(#badminton, #chess) button { border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; }
+:is(#badminton, #chess) form button { font-size: 25px; width: 32px; line-height: 30px; }
+:is(#badminton, #chess) h2 { font-size: 22px; margin-bottom: 8px; }
+#yu-story { margin-top: 16px; color: var(--link); }
+#yu-story::before { content: "羽"; float: left; font-size: 36px; margin-right: 14px; line-height: 1.3; }
+#rally-goal, #yu-story { font-size: 15px; line-height: 1.55; }
+.scoreboard { display: flex; justify-content: space-between; margin: 20px 4px 8px; font-size: 14px; }
+.scoreboard span { width: 5em; font-weight: 700; color: #27658b; }
+.scoreboard span:last-child { text-align: right; color: #a0422e; }
+#play-court { position: relative; display: block; width: 100%; border-radius: 12px; overflow: hidden; touch-action: manipulation; }
+#play-court:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+#play-court svg { display: block; width: 100%; }
+#rally-hint { position: absolute; top: 8%; left: 50%; transform: translateX(-50%); background: #153a40ed; padding: 6px 14px; border-radius: 20px; white-space: nowrap; color: white; font: bold 14px "Lato", sans-serif; }
+#rally-hint:empty { display: none; }
+.rally-footer { display: flex; gap: 10px; justify-content: space-between; margin-top: 12px; }
+.rally-footer strong { white-space: nowrap; }
+
+#play-court[data-scene="night"] { --far: #414979; --near: #263e62; --court: #185463; }
+#play-court[data-scene="blossom"] { --far: #d692a4; --near: #af647c; --court: #86536b; }
+#play-court[data-scene="aurora"] { --far: #205877; --near: #16394d; --court: #19565c; }
+#play-court[data-scene="dunes"] { --far: #cb7646; --near: #a3513d; --court: #733e39; }
+#play-court[data-scene="snow"] { --far: #b8cbe0; --near: #85a3bc; --court: #426886; }
+#play-court .far-hill { fill: var(--far, #83b2ab); }
+#play-court .near-hill { fill: var(--near, #538f88); }
+#play-court .grass { fill: var(--court, #327e73); }
+#play-court .sky { opacity: 0; }
+#play-court .sky.active { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  #play-court .sky { transition: opacity .8s ease; }
+  #play-court :is(.far-hill, .near-hill, .grass) { transition: fill .8s ease; }
+  .sky.active .glints { animation: starlight 2s ease-in-out infinite alternate; }
+  .sky.active .petals { animation: drift 4s ease-in-out infinite alternate; }
+}
+@keyframes starlight { to { opacity: .35; } }
+@keyframes drift { to { transform: translate(-14px, 26px); } }
+
+.chess-entry span { font-size: 36px; line-height: 48px; vertical-align: middle; }
+.chess-entry i { font-size: 16px; vertical-align: middle; margin-left: 3px; }
+.chess-entry em, .signature span { display: block; font: italic 12px/1.5 "Lato", sans-serif; }
+.hobbies button:hover { background: var(--wash-left); }
+#chess { width: min(440px, 94vw); }
+.chess-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+#chess .chess-tools button {
+  border: 1px solid #ded7cc;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font: inherit;
+  background: #fff;
+  color: #493d31;
+}
+#chess .chess-tools button:hover { background: #f2e7d6; }
+#chess #chess-next { background: #504335; color: white; }
+#chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 14px auto 0;
+  width: min(100%, 52vh);
+  border: 5px solid #654732;
+  border-radius: 7px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+#chess-board button {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: linear-gradient(110deg, #fff2, transparent), #eed7b6;
+  font: 8.6cqw/1 ProfileIcons;
+  color: #fffaf0;
+  text-shadow: 0 2px 2px #50372299;
+  -webkit-text-stroke: 1px #493528;
+}
+#chess-board .dark { background: linear-gradient(110deg, #fff1, transparent), #b48360; }
+#chess-board .black { color: #292422; -webkit-text-stroke: 1px #171415; }
+#chess-board .chosen { background: #e8bd59; }
+#chess-board button:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+#chess-board .legal::after { content: ""; position: absolute; width: 27%; aspect-ratio: 1; background: #27483188; border-radius: 50%; }
+#chess [role="status"] { margin: 12px 0; font-size: 14px; }
+#ma-story { margin: 12px 0; color: var(--link); font-size: 15px; }
+#ma-story span { float: left; margin-right: 10px; font-size: 36px; }
+#chess .name-bonus, #badminton .name-bonus { font-style: italic; margin-top: 10px; color: var(--link); }
+
+#chess-progress { font-variant-numeric: tabular-nums; font-weight: 700; }
+#chess.complete {
+  color: #fff5dc;
+  background:
+    radial-gradient(circle at 85% 15%, #ffdf961f, transparent 32%),
+    radial-gradient(ellipse at bottom left, #24665a, transparent 65%),
+    linear-gradient(140deg, #132036, #102c38);
+}
+#chess.complete::backdrop {
+  background: radial-gradient(1px 1px at 20% 36%, #ffe4a7, transparent) 0 0 / 87px 97px,
+              radial-gradient(1px 1px at 77% 68%, white, transparent) 0 0 / 127px 73px,
+              linear-gradient(#10192ce8, #17463de8);
+}
+#chess.complete #chess-board { border-color: #caa967; box-shadow: 0 0 25px #ffda8526; }
+#chess.complete #chess-board button { background: #eee0bc; cursor: default; }
+#chess.complete #chess-board .dark { background: #548278; }
+#chess.complete :is(#ma-story, .name-bonus, #chess-progress) { color: #ffdfa0; }
