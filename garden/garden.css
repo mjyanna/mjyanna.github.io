@@ -1,0 +1,408 @@
+.hobbies .yu-visit {
+  position:absolute;
+  right:calc(100% + 4px);
+  bottom:0;
+  width:68px;
+  z-index:2;
+  border-radius:12px;
+  text-decoration:none;
+  cursor:pointer;
+}
+.yu-visit svg {width:100%;display:block;overflow:visible}
+.yu-visit:focus-visible {outline:2px solid var(--link);outline-offset:3px}
+.yu-visit .code-note {
+  position:absolute;
+  left:12%;
+  bottom:calc(100% + 5px);
+  width:max-content;
+  padding:5px 9px;
+  border:1px solid #c4dacc;
+  border-radius:12px 12px 12px 4px;
+  background:#fffef5;
+  color:#21563f;
+  font:600 11px/1.3 "Lato",sans-serif;
+  box-shadow:0 3px 10px #20473112;
+  pointer-events:none;
+  opacity:0;
+}
+.code-note::after {
+  content:"";
+  position:absolute;
+  width:6px;height:6px;
+  background:inherit;
+  left:14px;bottom:-4px;
+  border:solid #c4dacc;border-width:0 1px 1px 0;
+  transform:rotate(45deg);
+}
+.yu-visit .code-note.visible {opacity:1}
+@media(max-width:1240px) {
+  .identity .hobbies {max-width:230px;margin-inline:max(30px, calc(50% - 90px)) -12px}
+  .hobbies .yu-visit {width:56px;right:100%}
+  .hobbies .signature span,.hobbies .chess-entry em {font-size:11px}
+}
+.yu-head,.yu-orange,.yu-eyes {transform-box:fill-box;transform-origin:center}
+.yu-visit .yu-head {transform:translateY(4px) rotate(3deg)}
+.yu-visit .yu-eyes {translate:0 4px}
+.yu-visit:is(:hover,:focus-visible) .yu-head {transform:translateY(-2px) rotate(-7deg)}
+.yu-visit:is(:hover,:focus-visible) .yu-eyes {translate:0 0}
+@media (prefers-reduced-motion:no-preference) {
+  .yu-visit .code-note {transition:opacity .28s,translate .28s;translate:0 3px}
+  .yu-visit .code-note.visible {translate:0 0}
+  .yu-visit .yu-head {transition:transform .26s ease}
+  .yu-visit .yu-eyes {transition:translate .2s}
+  .yu-visit .paw {animation:yu-type .38s ease-in-out infinite}
+  .yu-visit .paw-right {animation-delay:-.19s}
+  .yu-visit .coder {animation:yu-nod 3.8s ease-in-out infinite}
+  .yu-visit:is(:hover,:focus-visible) :is(.paw,.coder) {animation:none}
+  @keyframes yu-type {50% {transform:translateY(-8px)}}
+  @keyframes yu-nod {0%,100% {transform:none} 45%,65% {transform:translateY(3px)}}
+  .yu-eyes {animation:yu-blink 6s infinite}
+  .yu-orange {animation:yu-tilt 9s infinite; transform-origin:center bottom}
+  @keyframes yu-blink {0%,46%,50%,100% {transform:scaleY(1)} 48% {transform:scaleY(.09)}}
+  @keyframes yu-tilt {0%,80%,100% {transform:none} 85% {transform:rotate(13deg)} 92% {transform:rotate(-10deg)}}
+}
+
+body:has(#garden[open]) {overflow:hidden}
+#garden, #garden-page {
+  --paper:#fff2d4;
+  --ink:#402b21;
+  --brush:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+  font:16px/1.5 Georgia,"Songti SC","SimSun",serif;
+  border:none;
+  padding:0;
+}
+#garden {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  overflow:hidden;
+  background:#08152a;
+  color:var(--paper);
+}
+#garden::backdrop {background:#08152a}
+#garden button,#garden-page button {
+  cursor:pointer;
+  font:inherit;
+  color:inherit;
+  padding:0;
+  background:none;
+  border:0;
+}
+#garden button:focus-visible, #garden-page :focus-visible {outline:3px solid #eeac44;outline-offset:4px}
+.garden-viewport {height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ac895b #132229}
+.garden-scene {
+  position:relative;
+  margin:auto;
+  height:100%;
+  aspect-ratio:1672/941;
+  width:max(100%,177.68vh);
+  width:max(100%,177.68dvh);
+  max-width:none;
+  isolation:isolate;
+  overflow:hidden;
+}
+#garden[open] .garden-scene {background:center/100% 100% no-repeat url(night.webp)}
+#garden header {
+  position:absolute;
+  inset:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 3vw 35px;
+  background:linear-gradient(#071220e8,transparent);
+  pointer-events:none;
+}
+#garden header button {pointer-events:auto;font-size:14px;text-shadow:0 1px 4px #071520}
+#garden header button {padding:7px 13px;border:1px solid #f3dba681;border-radius:22px;background:#14232dcc}
+#garden .language {margin-left:auto}
+.garden-name {display:flex;gap:12px;align-items:center;text-shadow:0 2px 4px #091421}
+@font-face {
+  font-family:"Zhiyuan Ink";
+  src:url(zhiyuan-title.ttf) format("truetype");
+  font-display:swap;
+  unicode-range:U+77E5,U+56ED;
+}
+.garden-name span {font:clamp(34px,4vw,58px)/1 "Zhiyuan Ink",var(--brush)}
+.garden-name i {
+  display:inline-grid;
+  place-items:center;
+  width:22px;
+  height:24px;
+  margin-right:6px;
+  font:18px/1 var(--brush);
+  transform:rotate(-5deg);
+  background:#ac3725;
+  color:#ffe8bc;
+  box-shadow:inset 0 0 0 2px #ac3725,inset 0 0 0 3px #ffebda;
+  border-radius:4px;
+  text-shadow:none;
+}
+.garden-name div {font-weight:bold;font-size:clamp(16px,1.45vw,24px);line-height:1.22}
+.garden-name small {display:block;font-size:.74em;font-weight:400;font-style:italic;opacity:.92}
+#garden header button:hover {color:#ffcf74}
+#garden .garden-stops button {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  min-width:clamp(88px,8vw,140px);
+  background:linear-gradient(130deg,#fff5d9,#efd3a5);
+  padding:6px 12px;
+  border-radius:12px 6px;
+  border:1px solid #643e24;
+  color:#432714;
+  box-shadow:inset 0 0 0 3px #ffecc7,inset 0 0 0 4px #9e69378c,0 4px 12px #28160473;
+  line-height:1.15;
+  transition:translate .2s;
+}
+.garden-stops span {display:block;font:clamp(18px,1.55vw,26px)/1.18 var(--brush);letter-spacing:.08em}
+.garden-stops small {font-size:clamp(12px,.95vw,16px)}
+#garden .garden-stops button:hover {translate:0 -4px;filter:brightness(1.09)}
+#garden .keeper {position:absolute;width:7%;bottom:19%;left:39.5%;transform:translateX(-50%) scaleX(var(--facing,1));filter:drop-shadow(0 6px 5px #21151261)}
+.keeper svg {display:block;width:100%}
+.keeper:hover .yu-head {transform:rotate(8deg)}
+.welcome {
+  position:absolute;
+  left:44%;
+  bottom:24%;
+  max-width:240px;
+  width:22%;
+  padding:13px 18px;
+  color:var(--ink);
+  background:#fff1d8f5;
+  font-size:15px;
+  border-radius:22px 22px 22px 2px;
+  box-shadow:0 4px 16px #35261259;
+  pointer-events:none;
+}
+.garden-lights i {position:absolute;width:4px;height:4px;border-radius:50%;background:#fff9cd;box-shadow:0 0 7px 2px #ffca37;opacity:.55}
+@media (prefers-reduced-motion:no-preference) {
+  .garden-lights i {animation:glimmer 7s ease-in-out infinite alternate}
+  @keyframes glimmer {0%{opacity:0}50%{opacity:1}100%{transform:translate(24px,-38px);opacity:.08}}
+}
+#garden-page {
+  position:fixed;
+  margin:auto;
+  background:radial-gradient(ellipse at top,#fffaee,#f6e5c6);
+  color:var(--ink);
+  border-radius:22px;
+  width:min(420px,92vw);
+  max-height:88dvh;
+  box-shadow:inset 0 0 0 6px #fff2d4,inset 0 0 0 7px #bc9359,0 20px 80px #0b192b77;
+}
+#garden-page::backdrop {background:#07132072;backdrop-filter:blur(4px)}
+#garden-page form button {position:absolute;right:12px;top:10px;width:40px;font-size:26px}
+#garden-page article {padding:36px 30px;text-align:center}
+#garden-page h2 {font:normal 28px Georgia,var(--brush);margin:0 0 14px}
+#garden-page p {font-size:17px;line-height:1.75;margin-bottom:16px}
+#garden-page article :is(button,a) {display:inline-block;background:#703b28;color:#fff4dc;border-radius:25px;margin:4px;padding:9px 16px;font-size:15px}
+#garden-page article :is(button,a):hover {background:#48311e;text-decoration:none}
+@media(max-width:700px){
+  #garden header {padding:12px 12px 24px;gap:7px}
+  #garden header button {font-size:12px;padding:7px 10px}
+  .welcome {width:min(47vw,220px);font-size:14px;padding:10px 13px;bottom:21%}
+  .garden-name div {display:none}
+  .garden-name {gap:5px}
+}
+@media(max-height:535px){
+  #garden header {padding:6px 12px}
+  .garden-name span {font-size:30px}
+  .garden-name div,.welcome {display:none}
+  #garden .garden-stops button {padding:4px 8px;min-width:65px}
+  .garden-stops span {font-size:16px}
+  .garden-stops small {font-size:11px}
+}
+
+@media(min-aspect-ratio:5/4) and (max-aspect-ratio:16/9) {
+  .garden-scene {width:100%;height:56.28vw;position:absolute;inset:0;margin:auto}
+}
+@media(min-aspect-ratio:19/10) {
+  .garden-scene {width:177.68dvh}
+}
+
+.garden-stops button {z-index:1}
+@media(prefers-reduced-motion:no-preference) {
+  .keeper.strolling svg {animation:keeper-stride .48s infinite ease-in-out;transform-origin:50% 95%}
+  .keeper.strolling .foot {animation:keeper-foot .48s infinite ease-in-out}
+  .keeper.strolling .right {animation-delay:-.24s}
+  @keyframes keeper-stride {
+    0%,100% {transform:rotate(-3deg)}
+    25%,75% {transform:translateY(-3%)}
+    50% {transform:rotate(3deg)}
+  }
+  @keyframes keeper-foot {0%,50%,100% {transform:none} 75% {transform:translate(3px,-7px)}}
+}
+#garden[open].daylight .garden-scene {background-image:url(day.webp)}
+#garden.daylight .garden-lights {display:none}
+#garden[open]:not(.daylight) .interior:not([hidden]) {
+  filter:saturate(.9);
+}
+#garden.daylight header {background:linear-gradient(#172a3dbd,transparent)}
+.welcome {z-index:1}
+.welcome small {display:block;margin-top:7px;color:#715335;font-size:12px;line-height:1.5;text-wrap:balance}
+
+/* Tea room */
+#garden-page article button.tea-cup {
+  display:block;
+  width:min(180px,100%);
+  margin:20px auto 10px;
+  padding:0;
+  background:transparent;
+}
+.tea-cup svg {display:block;width:100%;overflow:visible;font-family:var(--brush)}
+.tea-cup .bamboo {transform-origin:100px 146px}
+.tea-slip {
+  margin:20px auto;
+  padding:25px 12px 6px;
+  border:1px solid #c9a975;
+  outline:1px solid #c9a975;
+  outline-offset:-5px;
+  background:#fff9e8;
+}
+.tea-slip small {color:#973b25;letter-spacing:.15em}
+#garden-page .tea-slip p[lang=zh] {margin:16px 0 10px;font:25px/1.6 var(--brush)}
+#garden-page .tea-slip p[lang=en] {font-style:italic;color:#6e513c;line-height:1.45}
+@media(prefers-reduced-motion:no-preference){
+  .shaking .bamboo {animation:tea-shake .19s ease-in-out 3}
+  .shaking .chosen-slip {animation:draw-stick .35s .41s both}
+  .tea-slip {animation:unfold .28s ease-out}
+  @keyframes tea-shake {25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+  @keyframes draw-stick {to{transform:translateY(-29px)}}
+  @keyframes unfold {from{opacity:0;transform:translateY(-8px)}}
+}
+
+/* Keep the paintings at their native aspect ratios, even on portrait screens. */
+.interior {
+  position:relative;
+  top:50%;
+  transform:translateY(-50%);
+  margin:auto;
+  width:min(177.68vh,1672px);
+  width:min(177.68dvh,1672px);
+  aspect-ratio:1672/941;
+  background:center/100% 100% no-repeat;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  overflow:hidden;
+}
+.interior[data-room="tea"] {width:min(270.12vh,2061px);width:min(270.12dvh,2061px);aspect-ratio:2061/763}
+#garden[open] .interior[data-room="study"]:not([hidden]) {background-image:url(study-night.webp)}
+#garden[open].daylight .interior[data-room="study"]:not([hidden]) {background-image:url(study-day.webp)}
+#garden[open]:not(.daylight) .interior[data-room="tea"]:not([hidden]) {background-image:url(tea-night.webp);filter:saturate(.8)}
+#garden[open].daylight .interior[data-room="tea"]:not([hidden]) {background-image:url(tea-day.webp)}
+#garden[open] .interior[data-room="chess"]:not([hidden]) {background-image:url(chess-night.webp)}
+#garden[open].daylight .interior[data-room="chess"]:not([hidden]) {background-image:url(chess-day.webp)}
+#garden[open] .interior[data-room="court"]:not([hidden]) {background-image:url(court-night.webp)}
+#garden[open].daylight .interior[data-room="court"]:not([hidden]) {background-image:url(court-day.webp)}
+#garden[open] .interior[data-room="boat"]:not([hidden]) {background-image:url(boat-night.webp);filter:saturate(.8)}
+#garden[open].daylight .interior[data-room="boat"]:not([hidden]) {background-image:url(boat-day.webp);filter:saturate(.85)}
+#garden[open] .interior[data-room="workshop"]:not([hidden]) {background-image:url(workshop-night.webp)}
+#garden[open].daylight .interior[data-room="workshop"]:not([hidden]) {background-image:url(workshop-day.webp)}
+#garden[open] .interior[data-room="ginkgo"]:not([hidden]) {background-image:url(ginkgo-night.webp)}
+#garden[open].daylight .interior[data-room="ginkgo"]:not([hidden]) {background-image:url(ginkgo-day.webp)}
+
+#garden .interior[data-room="ginkgo"] button:first-child::after {
+  opacity:1;
+  background:none;
+  color:#451d08;
+  font:clamp(20px,5vh,48px)/1 var(--brush);
+  text-shadow:0 1px 2px #ffdb89;
+  white-space:nowrap;
+  transform:translateY(-18%);
+}
+#garden :is(.pan-left,.pan-right) {
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:#221a12a8;border:1px solid #fff2d47a;
+  color:#fff2d4;font:30px/40px Georgia,serif;
+  width:42px;border-radius:50%;
+}
+.pan-left {left:10px}
+.pan-right {right:10px}
+#garden .interior.dragging, #garden .interior.dragging button {cursor:grabbing}
+#garden .interior button:focus-visible {outline:none}
+#garden .interior button:focus-visible::after {outline:2px solid #fff2d4}
+#garden .interior button {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  font-size:0;
+  border-radius:14px;
+}
+.interior button::after {
+  content:attr(aria-label);
+  display:inline-block;
+  font:15px/1.4 Georgia,"Songti SC",serif;
+  color:#fff4dc;
+  background:#251608d9;
+  padding:8px 14px;
+  border-radius:24px;
+  opacity:0;
+  transition:opacity .2s;
+}
+.interior:not(.dragging) button:is(:hover,:focus-visible)::after {opacity:1}
+@media(hover:none) {
+  .interior button::after {opacity:.86;font-size:12px;padding:5px 9px}
+}
+#garden-page:has(.reading) {width:min(680px,94vw)}
+#garden-page:has(.reading) h2 {padding:0 20px;text-wrap:balance}
+#garden-page .reading {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  text-align:left;
+  margin:20px 0;
+}
+#garden-page .reading p {margin:0;white-space:pre-line}
+.reading > div {padding-right:24px}
+.reading cite {display:block;margin-top:14px;color:#81543a;font:14px/1.6 Georgia,serif;text-align:right}
+.reading .margin-note {padding-left:24px;border-left:1px solid #ccb493;color:#334e43}
+#garden-page article .reading + button + button {background:transparent;color:#703b28;box-shadow:inset 0 0 0 1px #b6996c}
+#garden-page article .reading + button + button:hover {background:#f1deba}
+@media(max-width:560px){
+  #garden-page:has(.reading) article {padding:46px 22px 24px}
+  #garden-page:has(.reading) h2 {font-size:23px;padding:0}
+  #garden-page .reading {display:block}
+  #garden-page .reading p {font-size:16px}
+  .reading > div {padding:0}
+  #garden-page .reading .margin-note {margin-top:16px;padding:14px 0 0;border:0;border-top:1px solid #ccb493}
+}
+/* Ground the spare pair beneath the bench, with light from the court. */
+#garden .interior[data-room="court"] .favorite.sprite {
+  --shoes:url(favorites.webp) 50% 100% / 300% 200% no-repeat;
+  background:radial-gradient(ellipse 46% 10% at 51% 69%,#27152ad9,transparent),
+             radial-gradient(ellipse 41% 9% at 42% 60%,#38212db3,transparent);
+}
+#garden .interior .favorite.sprite::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(155deg,#fff4c966 30%,transparent 51%,#482b4744 68%),var(--shoes);
+  -webkit-mask:var(--shoes);
+  mask:var(--shoes);
+  filter:saturate(1.22) contrast(1.12) blur(.35px);
+}
+#garden:not(.daylight) .interior .favorite.sprite::before {
+  background:linear-gradient(155deg,#ffcf7977 30%,#ffc16422 46%,#25204488 66%,#cd7c3444 76%),var(--shoes);
+  filter:brightness(.88) saturate(1.4) contrast(1.23) blur(.4px);
+}
+#garden .interior .favorite.sprite::after {
+  position:absolute;
+  bottom:82%;
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;
+}
+.interior .favorite::after {position:relative}
+@media(hover:none){
+  .interior button:is(.favorite,.worn-shoes):not(:focus-visible)::after {opacity:0}
+}
+
+#garden-page:has(.boat-letter) {width:min(490px,92vw)}
+#garden-page article:has(.boat-letter) {padding:40px clamp(26px,6vw,46px) 28px}
+#garden-page .boat-letter {text-align:left;font-family:Georgia,"Songti SC",serif}
+#garden-page .boat-letter p {margin:0 0 12px;line-height:1.85}
+#garden-page .boat-letter p:last-child {text-align:right;margin:16px 0 0}
+#garden-page .boat-letter span {font:italic 24px Georgia,serif}
+#garden-page .boat-letter[lang=zh] span {font:26px var(--brush)}
+#garden-page .boat-letter + a {padding:7px 18px;font-size:14px}

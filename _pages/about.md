@@ -31,6 +31,7 @@ redirect_from:
     <li>AI Agents</li>
   </ul>
   <div class="hobbies">
+  <a class="yu-visit" href="#garden" aria-haspopup="dialog" aria-controls="garden" aria-label="Visit the Garden of Curiosity with Lulu"></a>
   <button class="chess-entry" type="button" hidden aria-haspopup="dialog" aria-controls="chess">
     <span lang="zh">马</span><i class="icon" aria-hidden="true">&#xf441;</i>
     <em>Make your move</em>
