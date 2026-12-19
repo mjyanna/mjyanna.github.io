@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/profile-home.css' | relative_url }}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap&amp;text=%E9%A9%AC%E4%BD%B3%E7%BE%BD">
-  <link rel="stylesheet" href="{{ '/garden/garden.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/profile-lulu.css' | relative_url }}">
 </head>
 <body>
   {{ content }}
@@ -41,28 +41,7 @@
   </script>
   <script src="{{ '/assets/js/badminton.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/chess.js' | relative_url }}"></script>
-  <dialog id="garden" aria-label="知园 · The Garden of Curiosity">
-    <div class="garden-viewport">
-      <div class="garden-scene">
-        <div class="garden-lights" aria-hidden="true"></div>
-        <div class="garden-stops"></div>
-        <button class="keeper" aria-label="Lulu"></button>
-        <div class="welcome"></div>
-      </div>
-      <div class="interior" hidden></div>
-    </div>
-    <button class="pan-left" hidden>‹</button>
-    <button class="pan-right" hidden>›</button>
-    <header>
-      <div class="garden-name"><span lang="zh">知园</span><i lang="zh">佳</i><div>The Garden of Curiosity<small>Come see who I am.</small></div></div>
-      <button class="language"></button>
-      <button class="leave" autofocus></button>
-    </header>
-  </dialog>
-  <dialog id="garden-page" aria-labelledby="garden-heading">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <article></article>
-  </dialog>
-  <script src="{{ '/garden/garden.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/profile-lulu.js' | relative_url }}"></script>
+  <script defer data-page="home" src="{{ '/assets/js/visitor-garden.js' | relative_url }}"></script>
 </body>
 </html>

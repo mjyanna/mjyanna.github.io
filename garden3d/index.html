@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>知园 · The Garden of Curiosity</title>
+<style>
+@font-face{font-family:Ink;src:url(zhiyuan-title.ttf)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#f7dfad;color:#fff6d9;font:15px/1.6 Georgia,"Songti SC",serif}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,nav,#tip{position:fixed;display:flex;align-items:center;user-select:none}
+header{top:0;left:0;right:0;padding:20px 3vw 50px;gap:14px;background:linear-gradient(#15292188,transparent);pointer-events:none;text-shadow:0 2px 7px #33220d77}
+h1{font:clamp(38px,4vw,62px)/1 Ink,serif;margin:0}
+b{background:#9e3922;padding:1px 3px;outline:1px solid #ffeacf;outline-offset:-3px;border-radius:4px;transform:rotate(-6deg)}
+header span{font-size:17px;letter-spacing:.03em}
+nav{top:22px;right:3vw;gap:6px}
+button,select,footer,#tip{color:inherit;font:inherit;background:#16342fef;border:1px solid #fff0b957;box-shadow:0 4px 20px #1c201f20;border-radius:24px}
+button,select{padding:8px 15px;cursor:pointer}
+button:hover,select:hover{background:#31564c}
+footer,#tip{bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap}
+footer{padding:4px;gap:2px}
+footer button,footer select{box-shadow:none;border:0;background:transparent}
+footer select{color:#ffe1a3}
+#tip{bottom:84px;padding:5px 14px;font-size:14px;pointer-events:none;transition:opacity .4s}
+dialog{background:#fff6df;color:#392918;border:5px double #c8a46b;border-radius:18px;width:min(390px,90vw);text-align:center;padding:24px}
+dialog::backdrop{background:#112c2b55;backdrop-filter:blur(3px)}
+dialog h2{margin:0;letter-spacing:.15em}dialog button{color:#fff5d9;margin:4px}
+#oops{position:fixed;top:35%;width:100%;text-align:center;color:#333}
+@media(max-width:680px){header span{display:none}header{gap:6px}button,select{font-size:14px;padding:8px 10px}#tip{font-size:12px}nav{top:18px;gap:3px}nav button{padding:7px 9px}}
+dialog p{white-space:pre-line}
+</style><link rel="stylesheet" href="games.css"><link rel="stylesheet" href="rooms.css?v=meadow2"></head>
+<body>
+<header><a id="profile" href="../" aria-label="Back to homepage" data-aria-zh="返回主页">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+</a><h1 lang="zh-CN">知园</h1><b lang="zh-CN">佳</b><span>The Garden of Curiosity</span></header>
+<nav><button id="skate" aria-pressed="false" data-zh="滑板">Skate</button><button id="outfit" data-zh="换装">Outfit</button><button id="light" data-zh="夜游">Night</button><button id="home" data-zh="全景">Overview</button><button id="language" lang="zh-CN">中文</button></nav>
+<footer data-aria-zh="游园导航" aria-label="Garden navigation"><select id="tour" data-aria-zh="选择目的地" aria-label="Destination"><option value="" data-zh="游园图">Map</option></select><button id="ride" hidden data-zh="上岸">Go ashore</button><button id="follow" data-zh="看噜噜">Lulu</button><button id="cross" data-zh="过石桥">Cross bridge</button><button id="leave" hidden data-zh="出门">Exit</button><button id="help" data-aria-zh="操作说明" aria-label="Help">?</button></footer>
+<div id="tip" role="status"></div>
+<dialog><h2></h2><p></p><div id="activity"></div><button id="again"></button><button id="close" data-zh="继续游园">Continue</button></dialog>
+<div id="keyboardActions" hidden></div>
+<div id="rally" hidden><span id="streak"></span><span id="serve" role="status"></span></div>
+<div id="oops" data-zh="正在开园…">Opening the garden…</div>
+<script src="three.min.js"></script>
+<script>window.addEventListener('error',()=>{const e=document.querySelector('#oops');e.hidden=false;e.textContent=document.documentElement.lang==='en'?'The garden couldn’t open. Please use a WebGL browser with graphics acceleration enabled.':'未能打开三维场景，请使用支持 WebGL 的浏览器并开启图形加速。'})</script>
+<script src="textures.js"></script>
+<script src="shelf.js"></script><script src="games.js"></script>
+<dialog id="match" aria-labelledby="matchName">
+ <div class="matchbar"><strong id="matchName" data-zh="与噜噜对弈">Chess with Lulu</strong><button id="dismiss" data-aria-zh="关闭对弈" aria-label="Close chess">×</button></div>
+ <div class="matchbar"><select id="side" data-aria-zh="选择执子" aria-label="Choose a side"><option value="w" data-zh="我执白">White</option><option value="b" data-zh="我执黑">Black</option></select>
+ <select id="strength" data-aria-zh="棋力" aria-label="Difficulty"><option value="0" data-zh="入门">Easy</option><option value="1" selected data-zh="切磋">Medium</option><option value="2" data-zh="挑战">Hard</option></select>
+ <button id="fresh" data-zh="新局">New game</button><button id="undo" data-zh="悔棋">Undo</button></div>
+ <div id="squares" role="group" data-aria-zh="对弈棋盘" aria-label="Chessboard"></div>
+ <div id="promote" hidden><span data-zh="升变为">Promote to</span> <button data-piece="q" data-zh="后">queen</button><button data-piece="r" data-zh="车">rook</button><button data-piece="b" data-zh="象">bishop</button><button data-piece="n" data-zh="马">knight</button></div>
+ <div id="turn" role="status"></div>
+</dialog>
+<script src="language.js"></script>
+<script src="chess-rules.js"></script>
+<script src="opponent.js"></script>
+<script src="match.js"></script>
+<dialog id="flowers" aria-labelledby="flowerTitle">
+ <button aria-label="Close">×</button><h2 id="flowerTitle"></h2>
+ <p role="status"></p><div></div><small></small>
+</dialog>
+<script data-page="garden" src="../assets/js/visitor-garden.js"></script>
+<script src="flowers.js?v=meadow2"></script>
+<script src="world.js?v=meadow2"></script>
+</body></html>

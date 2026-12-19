@@ -1,0 +1,86 @@
+/* Keep keyboard access without a visible catalogue of surprises. */
+#keyboardActions button:not(:focus-visible){
+ position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0;border:0
+}
+#keyboardActions button:focus-visible{position:fixed;left:50%;top:18%;transform:translateX(-50%);outline:2px solid #ffda86}
+#tip{bottom:auto;top:86px;opacity:0;max-width:90vw;white-space:normal;text-align:center}
+footer{max-width:98vw;backdrop-filter:blur(12px)}
+footer button,footer select{white-space:nowrap}
+#leave,#ride{color:#ffe1a3}
+@media(max-width:680px){#tip{top:70px}footer button,footer select{padding-inline:6px}}
+#activity a{color:#78351f;display:block;margin:14px}
+#activity blockquote{margin:10px 0;padding:14px 0;border-block:1px solid #cca66e;color:#295243}
+#match{width:min(490px,96vw);padding:clamp(8px,2vw,18px);background:#fff3d8;color:#453321}
+.matchbar{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+#matchName,#strength{margin-right:auto}
+#matchName{font-size:19px}
+#match :is(select,button){box-shadow:none;margin:0;padding:5px 9px;font-size:14px;background:#21473e;color:#fff7dc}
+#match button:disabled{opacity:.55}
+#match #dismiss{background:none;color:#503522;font-size:24px;line-height:1}
+#squares{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,max(240px,100dvh - 216px));margin:auto;container-type:inline-size;border:4px solid #583221}
+#match #squares button{display:grid;place-items:center;position:relative;font:9.6cqw/1 "Arial Unicode MS","DejaVu Sans",serif;min-width:0;aspect-ratio:1;border:0;border-radius:0;padding:0;background:#f8deb0;color:#201b20}
+#match #squares .walnut{background:#ac7551}
+#squares .white{color:#fff9de;-webkit-text-stroke:1px #482e18;text-shadow:0 2px 1px #49260b88}
+#squares button small{position:absolute;font:2.4cqw sans-serif;color:#432716;top:1px;left:2px}
+#squares .last{box-shadow:inset 0 0 0 4px #edb333!important}
+#match #squares .chosen{background:#e8b449}
+#match #squares .check{background:#d7694a}
+#squares .possible::after{content:"";position:absolute;width:26%;aspect-ratio:1;background:#1b5747a8;border-radius:50%}
+#squares .possible:has(span)::after{width:86%;border:3px solid #165243;background:none}
+#turn{margin-top:10px;font-size:14px}
+
+@media(max-width:380px){nav button{padding-inline:6px}header h1{font-size:31px}header b{display:none}}
+#skate[aria-pressed="true"]{color:#3d2c17;background:#ffe3a2;border-color:#fff1be}
+@media(max-width:760px){header span{display:none}}
+@media(max-width:345px){nav button{padding-inline:5px}header h1{font-size:27px}}
+#language{border-color:#f6d291aa;color:#ffe1a3}
+html:lang(en) dialog h2{letter-spacing:.02em;line-height:1.24}
+html:lang(en) dialog p{line-height:1.55}
+#tour{width:5.9em}
+html:lang(en) #tour{width:4.9em}
+#serve{max-width:92vw;white-space:normal;text-wrap:balance}
+@media(max-width:1130px){#rally #streak{top:78px}}
+@media(max-width:875px){header span{display:none}}
+@media(max-width:600px){
+ nav{gap:3px}
+ nav button{padding:7px 8px;font-size:13px}
+ header h1{font-size:30px}
+ #match .matchbar{flex-wrap:wrap}
+ #match .matchbar :is(select,button){font-size:13px;padding-inline:6px}
+}
+@media(max-width:455px){
+ header b{display:none}
+ nav button{padding-inline:5px}
+ header h1{font-size:25px}
+ footer button,footer select{padding-inline:5px}
+ #tour{width:5em}
+ html:lang(en) #tour{width:4em}
+}
+@media(max-width:370px){
+ nav button{font-size:12px;padding-inline:4px}
+ nav{right:5px}
+ header{left:5px;padding-left:0}
+ header h1{font-size:21px}
+}
+#profile{display:grid;place-items:center;pointer-events:auto;color:inherit;width:38px;height:38px;border:1px solid #fff0b957;border-radius:50%;background:#16342fef}
+#profile:is(:hover,:focus-visible){background:#31564c;outline:2px solid #ffe1a3}
+@media(max-width:970px){header span{display:none}}
+@media(max-width:540px){header b{display:none}header{gap:5px}#profile{width:32px;height:32px}}
+@media(max-width:415px){nav{right:5px}nav button{font-size:12px;padding-inline:4px}header{left:5px;padding-left:0}}
+@media(max-width:370px){header h1{font-size:19px}nav{gap:2px}nav button{padding-inline:3px}#profile{width:29px;height:29px}}
+#flowers{position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom));width:min(570px,95vw);padding:14px 12px;margin:0 auto}
+#flowers::backdrop{background:linear-gradient(transparent 60%,#18292252);backdrop-filter:none}
+#flowers h2{font-size:21px}
+#flowers p{margin:4px 0;font-size:15px}
+#flowers small{display:block;color:#795736;margin-top:4px}
+#flowers>button{position:absolute;top:3px;right:5px;background:none;color:#453321;border:none;box-shadow:none;font-size:22px;padding:0 8px}
+#flowers div button{font-size:14px;margin:3px;padding:6px 10px}
+#flowers div{display:flex;justify-content:center}
+#flowers div button:has(canvas){background:transparent;box-shadow:none;flex:1;max-width:90px;margin:0;padding:4px 0;color:#354c3c;border-radius:12px;border:1px solid transparent}
+#flowers div button:has(canvas):is(:hover,:focus-visible){background:#f8e9c7;border-color:#cba765}
+#flowers canvas{width:34px;height:34px;margin:0 auto 2px;cursor:pointer;transition:transform .2s}
+#flowers button:hover canvas{transform:translateY(-3px) rotate(-9deg)}
+#flowers:has(canvas) h2{display:none}
+#flowers:has(canvas) p{font-size:17px;color:#294b3d;padding:0 20px}
+@media(max-width:480px){#flowers div button:has(canvas){font-size:12px}#flowers:has(canvas) p{font-size:14px}}
+@media(max-height:500px){#flowers:has(canvas) p,#flowers small{display:none}#flowers{padding:3px 24px}#flowers canvas{width:24px;height:24px}}
